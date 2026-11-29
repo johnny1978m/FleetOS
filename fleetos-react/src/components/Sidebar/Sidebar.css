@@ -183,7 +183,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .sidebar {
     width: 260px;
     transform: translateX(-100%);
@@ -200,4 +200,12 @@
     background: rgba(0, 0, 0, 0.55);
     z-index: 99;
   }
+}
+
+.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
