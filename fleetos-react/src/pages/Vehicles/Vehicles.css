@@ -1,4 +1,4 @@
-﻿.vehicles-page {
+.vehicles-page {
   width: 100%;
   min-height: 100%;
   padding: 24px 28px 30px;
@@ -440,7 +440,7 @@
   }
 
   .vehicles-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .vehicles-form-field-full {

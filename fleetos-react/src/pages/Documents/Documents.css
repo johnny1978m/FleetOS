@@ -48,7 +48,7 @@
 
 .documents-kpis {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin: 26px 0;
 }
@@ -272,7 +272,7 @@
 
 .documents-form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 13px;
 }
 
@@ -313,7 +313,7 @@
 
 @media (max-width: 800px) {
   .documents-kpis {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -332,7 +332,7 @@
   }
 
   .documents-kpis {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .documents-toolbar {
@@ -344,7 +344,7 @@
   }
 
   .documents-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .documents-form-save {

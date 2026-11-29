@@ -1,4 +1,4 @@
-﻿.dashboard-page {
+.dashboard-page {
   min-height: 100%;
   padding: 28px;
   background: #07111c;
@@ -125,14 +125,14 @@
 
 .dashboard-main-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
   margin-bottom: 16px;
 }
 
 .dashboard-bottom-grid {
   display: grid;
-  grid-template-columns: 1.55fr 0.85fr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
   gap: 16px;
   margin-bottom: 16px;
 }
@@ -287,7 +287,7 @@
 .action-item {
   min-height: 64px;
   display: grid;
-  grid-template-columns: 9px 1fr auto;
+  grid-template-columns: 9px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   border-bottom: 1px solid #183044;
@@ -362,7 +362,7 @@
 
 .service-row {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 0.75fr 0.65fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.75fr) minmax(0, 0.65fr);
   align-items: center;
   min-height: 59px;
   padding: 0 18px;
@@ -446,7 +446,7 @@
 
 .document-summary {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   padding: 18px;
 }
@@ -527,7 +527,7 @@
 
 .activity-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   padding: 16px;
 }
@@ -586,11 +586,11 @@
 
 @media (max-width: 1100px) {
   .dashboard-kpis {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .activity-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -607,25 +607,25 @@
 
   .dashboard-main-grid,
   .dashboard-bottom-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .activity-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
   .dashboard-kpis {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .activity-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .service-row {
-    grid-template-columns: 1.4fr 1fr 0.7fr;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.7fr);
   }
 
   .service-row > span:last-child {
@@ -640,7 +640,7 @@
 
 .recent-activity-item {
   display: grid;
-  grid-template-columns: 40px 1fr auto;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   min-height: 70px;
@@ -748,7 +748,7 @@
 
 @media (max-width: 560px) {
   .recent-activity-item {
-    grid-template-columns: 36px 1fr;
+    grid-template-columns: 36px minmax(0, 1fr);
   }
 
   .activity-meta {

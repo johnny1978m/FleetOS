@@ -52,8 +52,8 @@
 .service-status-critical, .service-status-overdue { color: #ff667a; background: rgba(255, 78, 102, 0.08); border-color: rgba(255, 78, 102, 0.2); }
 .service-status-critical .service-status-dot, .service-status-overdue .service-status-dot { background: #ff4e66; }
 .service-empty { padding: 40px 20px !important; color: #526d7f !important; text-align: center; }
-@media (max-width: 900px) { .service-page { padding: 28px 20px 40px; } .service-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .service-toolbar { grid-template-columns: 1fr; } }
-@media (max-width: 620px) { .service-page { padding: 22px 14px 32px; } .service-kpis { grid-template-columns: 1fr 1fr; gap: 8px; } .service-kpi { padding: 13px; } .service-kpi strong { font-size: 21px; } }
+@media (max-width: 900px) { .service-page { padding: 28px 20px 40px; } .service-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .service-toolbar { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .service-page { padding: 22px 14px 32px; } .service-kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; } .service-kpi { padding: 13px; } .service-kpi strong { font-size: 21px; } }
 
 .service-history-button,
 .service-row-button {
@@ -134,7 +134,7 @@
 
 .service-history-form {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   padding: 16px;
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -258,7 +258,7 @@
 
 @media (max-width: 800px) {
   .service-history-form {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .service-history-notes {
@@ -281,7 +281,7 @@
   }
 
   .service-history-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .service-history-notes,
