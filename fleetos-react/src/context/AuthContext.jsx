@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -57,6 +57,7 @@ export function AuthProvider({ children }) {
   const login = (email, password) =>
     signInWithEmailAndPassword(auth, email, password);
   const logout = () => signOut(auth);
+  const resendVerification = () => sendEmailVerification(auth.currentUser);
   const resetPassword = (email) => sendPasswordResetEmail(auth, email);
   const register = async (email, password) => {
     const created = await createUserWithEmailAndPassword(auth, email, password);
@@ -76,6 +77,7 @@ export function AuthProvider({ children }) {
       role: profile?.role,
       login,
       logout,
+      resendVerification,
       register,
       resetPassword,
     }}>

@@ -22,7 +22,7 @@ import Team from "./pages/Team/Team";
 import Activity from "./pages/Activity/Activity";
 
 function AuthGate({ children }) {
-  const { user, loading, error, logout } = useAuth();
+  const { user, loading, error, logout, resendVerification } = useAuth();
 
   if (loading) return <div className="auth-loading">Loading...</div>;
   if (!user) return <Login />;
@@ -30,6 +30,9 @@ function AuthGate({ children }) {
     return (
       <div className="auth-loading">
         {error}{" "}
+        {error.includes("not verified") && (
+          <button type="button" className="topbar-logout" onClick={() => resendVerification().then(() => window.alert("Verification email sent. Check your inbox and spam.")).catch(() => window.alert("Could not send it now. Try again in a few minutes."))}>Resend email</button>
+        )}{" "}
         <button type="button" className="topbar-logout" onClick={logout}>Sign out</button>
       </div>
     );
