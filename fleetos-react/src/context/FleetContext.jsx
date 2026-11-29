@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useAuth } from "./useAuth";
 import { useCollection } from "../data/useCollection";
+import { logActivity } from "../data/logActivity";
 import { FleetContext } from "./FleetContextDefinition";
 
 
@@ -29,10 +30,14 @@ function loadData(key, fallback) {
 }
 
 export function FleetProvider({ children }) {
-  const { companyId, role } = useAuth();
+  const { user, companyId, role } = useAuth();
   const canEdit = role === "admin" || role === "manager";
-  const guard = (fn) => (...args) => {
-    if (canEdit) return fn(...args);
+  const guard = (name, fn) => (...args) => {
+    if (canEdit) {
+      const result = fn(...args);
+      if (!(result && result.ok === false)) logActivity(companyId, user, name, args);
+      return result;
+    }
     window.alert("Your role is view-only. Ask an administrator to change this.");
     return { ok: false, error: "View-only role." };
   };
@@ -238,32 +243,32 @@ export function FleetProvider({ children }) {
       value={{
         vehicles,
         documents,
-        addVehicle: guard(addVehicle),
+        addVehicle: guard("addVehicle", addVehicle),
         serviceHistory,
-        addServiceRecord: guard(addServiceRecord),
-        updateVehicle: guard(updateVehicle),
-        addDocument: guard(addDocument),
-        updateDocument: guard(updateDocument),
-        deleteDocument: guard(deleteDocument),
+        addServiceRecord: guard("addServiceRecord", addServiceRecord),
+        updateVehicle: guard("updateVehicle", updateVehicle),
+        addDocument: guard("addDocument", addDocument),
+        updateDocument: guard("updateDocument", updateDocument),
+        deleteDocument: guard("deleteDocument", deleteDocument),
         costs,
-        addCost: guard(addCost),
+        addCost: guard("addCost", addCost),
         incidents,
-        addIncident: guard(addIncident),
-        updateIncident: guard(updateIncident),
-        deleteIncident: guard(deleteIncident),
+        addIncident: guard("addIncident", addIncident),
+        updateIncident: guard("updateIncident", updateIncident),
+        deleteIncident: guard("deleteIncident", deleteIncident),
         drivers,
-        addDriver: guard(addDriver),
-        updateDriver: guard(updateDriver),
-        deleteDriver: guard(deleteDriver),
+        addDriver: guard("addDriver", addDriver),
+        updateDriver: guard("updateDriver", updateDriver),
+        deleteDriver: guard("deleteDriver", deleteDriver),
         settings,
-        updateSettings: guard(updateSettings),
+        updateSettings: guard("updateSettings", updateSettings),
         settingsLoaded,
         canEdit,
-        updateCost: guard(updateCost),
+        updateCost: guard("updateCost", updateCost),
         odometer,
-        addOdometerReading: guard(addOdometerReading),
-        deleteOdometerReading: guard(deleteOdometerReading),
-        deleteCost: guard(deleteCost),
+        addOdometerReading: guard("addOdometerReading", addOdometerReading),
+        deleteOdometerReading: guard("deleteOdometerReading", deleteOdometerReading),
+        deleteCost: guard("deleteCost", deleteCost),
       }}
     >
       {children}

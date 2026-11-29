@@ -47,6 +47,10 @@ const pageInfo = {
     title: "Vehicle Profile",
     subtitle: "Vehicle details, documents and service history",
   },
+  "/activity": {
+    title: "Activity",
+    subtitle: "Who changed what",
+  },
   "/team": {
     title: "Team",
     subtitle: "People and roles",

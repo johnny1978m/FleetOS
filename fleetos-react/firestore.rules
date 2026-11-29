@@ -41,6 +41,10 @@ service cloud.firestore {
       match /incidents/{id} { allow read: if isMember(companyId); allow write: if canEdit(companyId); }
       match /odometer/{id} { allow read: if isMember(companyId); allow write: if canEdit(companyId); }
       match /serviceHistory/{id} { allow read: if isMember(companyId); allow write: if canEdit(companyId); }
+      match /auditLog/{id} {
+        allow read: if isAdmin(companyId);
+        allow create: if canEdit(companyId) && request.resource.data.uid == request.auth.uid;
+      }
       match /settings/{id} { allow read: if isMember(companyId); allow write: if canEdit(companyId); }
     }
 

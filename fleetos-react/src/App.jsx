@@ -19,6 +19,7 @@ import History from "./pages/History/History";
 import Analytics from "./pages/Analytics/Analytics";
 import Settings from "./pages/Settings/Settings";
 import Team from "./pages/Team/Team";
+import Activity from "./pages/Activity/Activity";
 
 function AuthGate({ children }) {
   const { user, loading, error, logout } = useAuth();
@@ -58,6 +59,7 @@ function App() {
             <Route path="/analytics" element={<Analytics />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/team" element={<Team />} />
+            <Route path="/activity" element={<Activity />} />
           </Routes>
         </Layout>
       </FleetProvider>
