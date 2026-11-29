@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useFleet } from "../../context/useFleet";
 import "./Settings.css";
+import BackupButton from "./BackupButton";
 
 
 
@@ -167,6 +168,7 @@ function Settings() {
           </button>
         </div>
       </form>
+      <BackupButton />
     </div>
   );
 }
